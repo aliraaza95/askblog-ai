@@ -1,0 +1,111 @@
+# Build Artifacts / Distribution / Packaging
+.eggs/
+.installed.cfg
+.Python
+*.egg
+*.egg-info/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+lib/
+lib64/
+MANIFEST
+parts/
+sdist/
+share/python-wheels/
+var/
+wheels/
+
+# Byte-Compiled / Optimized / DLL Files
+*$py.class
+*.py[codz]
+__pycache__/
+
+# C Extensions
+*.so
+
+# Cursor
+.cursorignore
+.cursorindexingignore
+
+# Environments
+.env
+.envrc
+.venv/
+ENV/
+env/
+env.bak/
+venv/
+venv.bak/
+
+# Flask
+.flaskenv
+.webassets-cache/
+instance/
+
+# Installer Logs
+pip-delete-this-directory.txt
+pip-log.txt
+
+# IPython
+ipython_config.py
+profile_default/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# mypy
+.dmypy.json
+.mypy_cache/
+dmypy.json
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# PyInstaller
+*.manifest
+*.spec
+
+# PyPI Configuration File
+.pypirc
+
+# Pyre Type Checker
+.pyre/
+
+# pytype Static Type Analyzer
+.pytype/
+
+# Rope Project Settings
+.ropeproject
+
+# Ruff
+.ruff_cache/
+
+# Sphinx Documentation
+docs/_build/
+
+# Temporary Files
+*.temp
+*.tmp
+
+# Testing and Coverage Reports
+.cache
+.coverage
+.coverage.*
+.hypothesis/
+.nox/
+.pytest_cache/
+.tox/
+*.cover
+*.py.cover
+cover/
+coverage.xml
+htmlcov/
+nosetests.xml
+
+# Visual Studio Code
+.vscode/
+tempCodeRunnerFile.py
