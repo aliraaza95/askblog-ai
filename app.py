@@ -1,9 +1,11 @@
 import os
 
 from dotenv import load_dotenv
-from flask import Flask, render_template
+from flask import Flask, flash, redirect, render_template, request, url_for
 
 from extensions import db, migrate
+
+from models import Contact
 
 load_dotenv()
 
@@ -36,8 +38,31 @@ def about():
     return render_template("about.html")
 
 
-@app.route("/contact")
+@app.route("/contact", methods=["GET", "POST"])
 def contact():
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        phone_number = request.form.get("phone_number", "").strip()
+        message = request.form.get("message", "").strip()
+
+        if not name or not email or not message:
+            flash("Please complete all required fields.", "danger")
+            return render_template("contact.html")
+
+        submission = Contact(
+            name=name,
+            email=email,
+            phone_number=phone_number or None,
+            message=message,
+        )
+
+        db.session.add(submission)
+        db.session.commit()
+
+        flash("Your message has been submitted successfully.", "success")
+        return redirect(url_for("contact"))
+
     return render_template("contact.html")
 
 
