@@ -2,9 +2,11 @@ import os
 
 from dotenv import load_dotenv
 from flask import Flask, flash, redirect, render_template, request, url_for
+from sqlalchemy.exc import SQLAlchemyError
 
 from extensions import db, migrate
 from models import Contact
+from services.email_service import EmailDeliveryError, send_contact_notification
 
 
 load_dotenv()
@@ -14,6 +16,10 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 app.config["SQLALCHEMY_DATABASE_URI"] = os.environ["DATABASE_URL"]
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+app.config["RESEND_API_KEY"] = os.environ["RESEND_API_KEY"]
+app.config["CONTACT_FROM_EMAIL"] = os.environ["CONTACT_FROM_EMAIL"]
+app.config["BLOG_OWNER_EMAIL"] = os.environ["BLOG_OWNER_EMAIL"]
 
 db.init_app(app)
 migrate.init_app(app, db)
@@ -48,10 +54,38 @@ def contact():
             message=message,
         )
 
-        db.session.add(submission)
-        db.session.commit()
+        try:
+            db.session.add(submission)
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Failed to store contact submission")
 
-        flash("Your message has been submitted successfully.", "success")
+            flash(
+                "Your message could not be submitted. Please try again.",
+                "danger",
+            )
+            return render_template("contact.html"), 500
+
+        try:
+            email_id = send_contact_notification(submission)
+        except EmailDeliveryError:
+            app.logger.exception(
+                "Failed to send notification for contact submission %s",
+                submission.id,
+            )
+        else:
+            app.logger.info(
+                "Resend accepted contact notification: "
+                "submission_id=%s email_id=%s",
+                submission.id,
+                email_id,
+            )
+
+        flash(
+            "Your message has been submitted successfully.",
+            "success",
+        )
         return redirect(url_for("contact"))
 
     return render_template("contact.html")
