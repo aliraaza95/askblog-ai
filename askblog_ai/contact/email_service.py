@@ -1,15 +1,24 @@
+"""Resend email notifications for contact submissions."""
+
 import resend
 from flask import current_app
 
+from askblog_ai.models import Contact
+
 
 class EmailDeliveryError(RuntimeError):
-    """Raised when Resend cannot accept an email notification."""
+    """Raised when Resend cannot accept a contact notification."""
 
 
-def send_contact_notification(contact) -> str:
+def send_contact_notification(contact: Contact) -> str:
+    """Send a contact notification and return its Resend email ID.
+
+    Raises:
+        EmailDeliveryError: If sending the notification fails.
+    """
     resend.api_key = current_app.config["RESEND_API_KEY"]
 
-    email: resend.Emails.SendParams = {
+    email_params: resend.Emails.SendParams = {
         "from": current_app.config["CONTACT_FROM_EMAIL"],
         "to": [current_app.config["BLOG_OWNER_EMAIL"]],
         "reply_to": contact.email,
@@ -26,7 +35,9 @@ def send_contact_notification(contact) -> str:
     }
 
     try:
-        response: resend.Emails.SendResponse = resend.Emails.send(email)
+        response: resend.Emails.SendResponse = resend.Emails.send(
+            email_params
+        )
     except Exception as error:
         raise EmailDeliveryError(
             "Resend could not accept the email notification."

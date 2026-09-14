@@ -4,13 +4,16 @@
 {% block description %}Contact the Clean Blog team.{% endblock %}
 
 {% block header %}
-<header class="masthead" style="background-image: url('{{ url_for('static', filename='assets/img/contact-bg.jpg') }}')">
+{% set masthead_image = url_for("static", filename="assets/img/contact-bg.jpg") %}
+<header class="masthead" style="background-image: url('{{ masthead_image }}')">
     <div class="container position-relative px-4 px-lg-5">
         <div class="row gx-4 gx-lg-5 justify-content-center">
             <div class="col-md-10 col-lg-8 col-xl-7">
                 <div class="page-heading">
                     <h1>Contact Me</h1>
-                    <span class="subheading">Have questions? I have answers.</span>
+                    <span class="subheading">
+                        Have questions? I have answers.
+                    </span>
                 </div>
             </div>
         </div>
@@ -23,47 +26,48 @@
     <div class="container px-4 px-lg-5">
         <div class="row gx-4 gx-lg-5 justify-content-center">
             <div class="col-md-10 col-lg-8 col-xl-7">
-                <p>Want to get in touch? Fill out the form below and I will get back to you as soon as possible.</p>
+                <p>
+                    Want to get in touch? Fill out the form below and I will
+                    get back to you as soon as possible.
+                </p>
 
-                {% with messages = get_flashed_messages(with_categories=true) %}
-                {% if messages %}
+                {% with messages = get_flashed_messages(
+                with_categories=true
+                ) %}
                 {% for category, message in messages %}
                 <div class="alert alert-{{ category }}" role="alert">
                     {{ message }}
                 </div>
                 {% endfor %}
-                {% endif %}
                 {% endwith %}
 
                 <div class="my-5">
-                    <form id="contactForm" method="POST" action="{{ url_for('contact') }}">
-                        <div class="form-floating">
+                    <form id="contactForm" method="POST" action="{{ url_for('contact.contact') }}">
+                        <div class="form-floating mb-3">
                             <input class="form-control" id="name" name="name" type="text"
-                                placeholder="Enter your name..." required />
+                                placeholder="Enter your name..." autocomplete="name" required>
                             <label for="name">Name</label>
                         </div>
 
-                        <div class="form-floating">
+                        <div class="form-floating mb-3">
                             <input class="form-control" id="email" name="email" type="email"
-                                placeholder="Enter your email..." required />
+                                placeholder="Enter your email..." autocomplete="email" required>
                             <label for="email">Email address</label>
                         </div>
 
-                        <div class="form-floating">
+                        <div class="form-floating mb-3">
                             <input class="form-control" id="phone" name="phone_number" type="tel"
-                                placeholder="Enter your phone number..." />
+                                placeholder="Enter your phone number..." autocomplete="tel">
                             <label for="phone">Phone Number</label>
                         </div>
 
-                        <div class="form-floating">
+                        <div class="form-floating mb-3">
                             <textarea class="form-control" id="message" name="message"
                                 placeholder="Enter your message here..." style="height: 12rem" required></textarea>
                             <label for="message">Message</label>
                         </div>
 
-                        <br />
-
-                        <button class="btn btn-primary text-uppercase" id="submitButton" type="submit">
+                        <button class="btn btn-primary text-uppercase mt-3" id="submitButton" type="submit">
                             Send
                         </button>
                     </form>
