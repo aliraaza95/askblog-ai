@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} | Clean Blog{% endblock %}
+
+{% block description %}
+{{ post.content | truncate(160) }}
+{% endblock %}
+
+{% block header %}
+{% set masthead_image = url_for(
+    "static",
+    filename="assets/img/post-bg.jpg"
+) %}
+
+<header class="masthead"
+    style="background-image: url('{{ masthead_image }}')">
+    <div class="container position-relative px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+                <div class="post-heading">
+                    <h1>{{ post.title }}</h1>
+
+                    <span class="meta">
+                        Posted by {{ post.author.username }}
+                        on {{ post.created_at.strftime("%B %d, %Y") }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<article class="mb-4">
+    <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+
+                <div style="white-space: pre-wrap; overflow-wrap: anywhere;">{{ post.content }}</div>
+
+                <div class="mt-5">
+                    <a href="{{ url_for('pages.home') }}"
+                        class="btn btn-outline-primary">
+                        Back to articles
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</article>
+{% endblock %}
